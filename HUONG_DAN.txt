@@ -1,0 +1,14 @@
+CACH BUILD MOD HUYET HOA KIEM (Forge 1.20.1)
+
+Cach 1 - Build tren may (can Java 17):
+ 1. Tai MDK Forge 1.20.1 tai https://files.minecraftforge.net (muc 1.20.1, nut MDK), giai nen.
+ 2. Copy thu muc "gradle", file "gradlew", "gradlew.bat" tu MDK vao thu muc nay.
+ 3. Mo terminal tai thu muc nay, chay:  gradlew build   (lan dau tai nhieu thu vien, hoi lau)
+ 4. File mod nam o: build/libs/huyethoakiem-1.0.0.jar
+
+Cach 2 - Build tren GitHub (khong can cai gi):
+ 1. Tao repo moi tren GitHub, upload toan bo thu muc nay (giu thu muc .github).
+ 2. Vao tab Actions -> "Build mod" -> Run workflow.
+ 3. Tai file jar o muc Artifacts khi chay xong.
+
+Lay kiem: tab sang tao "Huyet Hoa Kiem", tab Chien dau, hoac cong thuc che tao.

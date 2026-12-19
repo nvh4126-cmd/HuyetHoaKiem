@@ -1,0 +1,25 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="huyethoakiem"
+version="1.0.0"
+displayName="Huyet Hoa Kiem"
+authors="HuyIS"
+description='''Huyet Hoa Kiem - thanh kiem huyen thoai.
+Sat thuong 200, toc do danh 2.'''
+
+[[dependencies.huyethoakiem]]
+modId="forge"
+mandatory=true
+versionRange="[47,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.huyethoakiem]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.20.1,1.21)"
+ordering="NONE"
+side="BOTH"
