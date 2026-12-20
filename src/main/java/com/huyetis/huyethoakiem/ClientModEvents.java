@@ -10,5 +10,6 @@ public class ClientModEvents {
     @SubscribeEvent
     public static void registerParticles(RegisterParticleProvidersEvent event) {
         event.registerSpriteSet(ModParticles.SLASH.get(), SlashParticle.Provider::new);
+        event.registerSpriteSet(ModParticles.WAVE.get(), WaveParticle.Provider::new);
     }
 }

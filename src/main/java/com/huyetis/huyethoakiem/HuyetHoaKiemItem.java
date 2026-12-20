@@ -6,6 +6,12 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attribute;
@@ -28,6 +34,9 @@ public class HuyetHoaKiemItem extends SwordItem {
     /** Tam danh mac dinh 3 block + 2 = 5 block (che do sinh ton). */
     private static final double EXTRA_REACH = 2.0D;
 
+    /** Thoi gian hoi chieu ky nang: 100 tick = 5 giay. */
+    private static final int SKILL_COOLDOWN_TICKS = 100;
+
     public HuyetHoaKiemItem(Tier tier, int attackDamageModifier, float attackSpeedModifier, Properties properties) {
         super(tier, attackDamageModifier, attackSpeedModifier, properties);
     }
@@ -44,6 +53,22 @@ public class HuyetHoaKiemItem extends SwordItem {
         builder.put(ForgeMod.ENTITY_REACH.get(), new AttributeModifier(REACH_MODIFIER_UUID,
                 "Weapon modifier", EXTRA_REACH, AttributeModifier.Operation.ADDITION));
         return builder.build();
+    }
+
+    /** Chuot phai: tung ky nang Tam Tram Khi (3 vet chem khi, moi vet 500 sat thuong, bay 40 block). */
+    @Override
+    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+        ItemStack stack = player.getItemInHand(hand);
+        if (player.getCooldowns().isOnCooldown(this)) {
+            return InteractionResultHolder.pass(stack);
+        }
+        if (level instanceof ServerLevel server && player instanceof ServerPlayer serverPlayer) {
+            SlashSkill.cast(server, serverPlayer);
+            server.playSound(null, player.getX(), player.getY(), player.getZ(),
+                    SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.PLAYERS, 1.4F, 0.6F);
+        }
+        player.getCooldowns().addCooldown(this, SKILL_COOLDOWN_TICKS);
+        return InteractionResultHolder.sidedSuccess(stack, level.isClientSide());
     }
 
     /** Moi lan vung kiem: mot vet chem do xuat hien truoc mat nguoi choi. */
@@ -79,6 +104,8 @@ public class HuyetHoaKiemItem extends SwordItem {
                 .withStyle(ChatFormatting.RED, ChatFormatting.ITALIC));
         tooltip.add(Component.translatable("item.huyethoakiem.huyet_hoa_kiem.lore2")
                 .withStyle(ChatFormatting.DARK_RED));
+        tooltip.add(Component.translatable("item.huyethoakiem.huyet_hoa_kiem.skill")
+                .withStyle(ChatFormatting.GOLD));
         super.appendHoverText(stack, level, tooltip, flag);
     }
 }
