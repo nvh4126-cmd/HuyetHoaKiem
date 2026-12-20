@@ -3,5 +3,10 @@
   "item.huyethoakiem.huyet_hoa_kiem.lore1": "Spider lilies bloom along its edge",
   "item.huyethoakiem.huyet_hoa_kiem.lore2": "A legendary blade soaked in blood",
   "itemGroup.huyethoakiem": "Blood Blossom Blade",
-  "item.huyethoakiem.huyet_hoa_kiem.skill": "Right-click: Triple Qi Slash - 3 waves, 500 damage each, 40 blocks range"
+  "item.huyethoakiem.huyet_hoa_kiem.skill": "Press X: Triple Qi Slash - 3 waves, 500 damage each, 40 blocks range",
+  "message.huyethoakiem.cooldown": "Skill is on cooldown!",
+  "key.huyethoakiem.skill": "Triple Qi Slash",
+  "key.categories.huyethoakiem": "Blood Blossom Blade",
+  "item.huyethoakiem.huyet_hoa_kiem.skill2": "Press Z: Spider Lily Gate - cherry roots bind and crush enemies, 6 pulses x 100 damage",
+  "key.huyethoakiem.gate": "Spider Lily Gate"
 }

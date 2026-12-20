@@ -10,8 +10,6 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResultHolder;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attribute;
@@ -37,6 +35,10 @@ public class HuyetHoaKiemItem extends SwordItem {
     /** Thoi gian hoi chieu ky nang: 100 tick = 5 giay. */
     private static final int SKILL_COOLDOWN_TICKS = 100;
 
+    /** Hoi chieu ky nang Cong Bi Ngan (phim Z): 300 tick = 15 giay. */
+    private static final int GATE_COOLDOWN_TICKS = 300;
+    private static final String GATE_READY_TAG = "huyethoakiem_gate_ready";
+
     public HuyetHoaKiemItem(Tier tier, int attackDamageModifier, float attackSpeedModifier, Properties properties) {
         super(tier, attackDamageModifier, attackSpeedModifier, properties);
     }
@@ -55,20 +57,36 @@ public class HuyetHoaKiemItem extends SwordItem {
         return builder.build();
     }
 
-    /** Chuot phai: tung ky nang Tam Tram Khi (3 vet chem khi, moi vet 500 sat thuong, bay 40 block). */
-    @Override
-    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
-        ItemStack stack = player.getItemInHand(hand);
+    /**
+     * Ky nang Tam Tram Khi, kich hoat bang phim X (xem SkillPacket).
+     * 3 vet chem khi, moi vet 500 sat thuong, bay xa 40 block.
+     */
+    public void castSkill(ServerPlayer player) {
         if (player.getCooldowns().isOnCooldown(this)) {
-            return InteractionResultHolder.pass(stack);
+            player.displayClientMessage(Component.translatable("message.huyethoakiem.cooldown")
+                    .withStyle(ChatFormatting.RED), true);
+            return;
         }
-        if (level instanceof ServerLevel server && player instanceof ServerPlayer serverPlayer) {
-            SlashSkill.cast(server, serverPlayer);
-            server.playSound(null, player.getX(), player.getY(), player.getZ(),
-                    SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.PLAYERS, 1.4F, 0.6F);
-        }
+        ServerLevel level = player.serverLevel();
+        SlashSkill.cast(level, player);
+        level.playSound(null, player.getX(), player.getY(), player.getZ(),
+                SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.PLAYERS, 1.4F, 0.6F);
         player.getCooldowns().addCooldown(this, SKILL_COOLDOWN_TICKS);
-        return InteractionResultHolder.sidedSuccess(stack, level.isClientSide());
+        player.swing(InteractionHand.MAIN_HAND, true);
+    }
+
+    /** Ky nang Cong Bi Ngan, kich hoat bang phim Z (xem GateSkill). */
+    public void castGateSkill(ServerPlayer player) {
+        ServerLevel level = player.serverLevel();
+        long now = level.getGameTime();
+        if (now < player.getPersistentData().getLong(GATE_READY_TAG)) {
+            player.displayClientMessage(Component.translatable("message.huyethoakiem.cooldown")
+                    .withStyle(ChatFormatting.RED), true);
+            return;
+        }
+        GateSkill.cast(level, player);
+        player.getPersistentData().putLong(GATE_READY_TAG, now + GATE_COOLDOWN_TICKS);
+        player.swing(InteractionHand.MAIN_HAND, true);
     }
 
     /** Moi lan vung kiem: mot vet chem do xuat hien truoc mat nguoi choi. */
@@ -106,6 +124,8 @@ public class HuyetHoaKiemItem extends SwordItem {
                 .withStyle(ChatFormatting.DARK_RED));
         tooltip.add(Component.translatable("item.huyethoakiem.huyet_hoa_kiem.skill")
                 .withStyle(ChatFormatting.GOLD));
+        tooltip.add(Component.translatable("item.huyethoakiem.huyet_hoa_kiem.skill2")
+                .withStyle(ChatFormatting.LIGHT_PURPLE));
         super.appendHoverText(stack, level, tooltip, flag);
     }
 }

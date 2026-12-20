@@ -1,6 +1,7 @@
 package com.huyetis.huyethoakiem;
 
 import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.client.event.RegisterKeyMappingsEvent;
 import net.minecraftforge.client.event.RegisterParticleProvidersEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
@@ -11,5 +12,14 @@ public class ClientModEvents {
     public static void registerParticles(RegisterParticleProvidersEvent event) {
         event.registerSpriteSet(ModParticles.SLASH.get(), SlashParticle.Provider::new);
         event.registerSpriteSet(ModParticles.WAVE.get(), WaveParticle.Provider::new);
+        event.registerSpriteSet(ModParticles.GATE.get(), GateParticle.Provider::new);
+        event.registerSpriteSet(ModParticles.ROOT.get(), sprites -> new StandingParticle.Provider(sprites, true));
+        event.registerSpriteSet(ModParticles.LILY.get(), sprites -> new StandingParticle.Provider(sprites, false));
+    }
+
+    @SubscribeEvent
+    public static void registerKeys(RegisterKeyMappingsEvent event) {
+        event.register(ModKeys.SKILL);
+        event.register(ModKeys.GATE_SKILL);
     }
 }
