@@ -1,31 +1,74 @@
 package com.huyetis.huyethoakiem;
 
+import com.google.common.collect.ImmutableMultimap;
+import com.google.common.collect.Multimap;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.Attribute;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.SwordItem;
 import net.minecraft.world.item.Tier;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.common.ForgeMod;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
+import java.util.UUID;
 
 public class HuyetHoaKiemItem extends SwordItem {
+    private static final UUID REACH_MODIFIER_UUID = UUID.fromString("5b6e7c1a-3f2d-4a8e-9c41-7d2f0b8a6e13");
+
+    /** Tam danh mac dinh 3 block + 2 = 5 block (che do sinh ton). */
+    private static final double EXTRA_REACH = 2.0D;
+
     public HuyetHoaKiemItem(Tier tier, int attackDamageModifier, float attackSpeedModifier, Properties properties) {
         super(tier, attackDamageModifier, attackSpeedModifier, properties);
     }
 
-    /** Hieu ung hat mau khi danh trung muc tieu. */
+    /** Them thuoc tinh tam danh (entity reach) cho tay chinh. */
+    @Override
+    public Multimap<Attribute, AttributeModifier> getDefaultAttributeModifiers(EquipmentSlot slot) {
+        Multimap<Attribute, AttributeModifier> base = super.getDefaultAttributeModifiers(slot);
+        if (slot != EquipmentSlot.MAINHAND) {
+            return base;
+        }
+        ImmutableMultimap.Builder<Attribute, AttributeModifier> builder = ImmutableMultimap.builder();
+        builder.putAll(base);
+        builder.put(ForgeMod.ENTITY_REACH.get(), new AttributeModifier(REACH_MODIFIER_UUID,
+                "Weapon modifier", EXTRA_REACH, AttributeModifier.Operation.ADDITION));
+        return builder.build();
+    }
+
+    /** Moi lan vung kiem: mot vet chem do xuat hien truoc mat nguoi choi. */
+    @Override
+    public boolean onEntitySwing(ItemStack stack, LivingEntity entity) {
+        if (entity.level() instanceof ServerLevel server) {
+            Vec3 pos = entity.getEyePosition()
+                    .add(entity.getLookAngle().scale(2.4D))
+                    .add(0.0D, -0.25D, 0.0D);
+            double roll = (entity.getRandom().nextFloat() - 0.5F) * 1.8F;
+            server.sendParticles(ModParticles.SLASH.get(), pos.x, pos.y, pos.z, 0, roll, 0.0D, 0.0D, 1.0D);
+        }
+        return false;
+    }
+
+    /** Trung muc tieu: hai vet chem cat cheo nhau nhu xe rach + hat mau. */
     @Override
     public boolean hurtEnemy(ItemStack stack, LivingEntity target, LivingEntity attacker) {
         if (target.level() instanceof ServerLevel server) {
-            server.sendParticles(ParticleTypes.CRIMSON_SPORE,
-                    target.getX(), target.getY(0.5D), target.getZ(),
-                    24, 0.35D, 0.45D, 0.35D, 0.02D);
+            double x = target.getX();
+            double y = target.getY(0.5D);
+            double z = target.getZ();
+            server.sendParticles(ModParticles.SLASH.get(), x, y, z, 0, 0.85D, 0.0D, 0.0D, 1.0D);
+            server.sendParticles(ModParticles.SLASH.get(), x, y, z, 0, -0.85D, 0.0D, 0.0D, 1.0D);
+            server.sendParticles(ParticleTypes.CRIMSON_SPORE, x, y, z, 24, 0.35D, 0.45D, 0.35D, 0.02D);
         }
         return super.hurtEnemy(stack, target, attacker);
     }

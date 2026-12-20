@@ -14,6 +14,7 @@ public class HuyetHoaKiemMod {
         IEventBus modBus = FMLJavaModLoadingContext.get().getModEventBus();
         ModItems.ITEMS.register(modBus);
         ModCreativeTabs.TABS.register(modBus);
+        ModParticles.PARTICLES.register(modBus);
         modBus.addListener(this::addToVanillaTabs);
     }
 
