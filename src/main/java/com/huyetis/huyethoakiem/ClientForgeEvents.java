@@ -6,7 +6,7 @@ import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
-/** Bat phim X / Z o phia client roi bao server tung ky nang. */
+/** Bat phim X / Z / V o phia client roi bao server tung ky nang. */
 @Mod.EventBusSubscriber(modid = HuyetHoaKiemMod.MODID, value = Dist.CLIENT)
 public class ClientForgeEvents {
     @SubscribeEvent
@@ -16,19 +16,20 @@ public class ClientForgeEvents {
         }
         Minecraft mc = Minecraft.getInstance();
         while (ModKeys.SKILL.consumeClick()) {
-            if (canUse(mc)) {
-                ModNetwork.CHANNEL.sendToServer(new SkillPacket(SkillPacket.SLASH_SKILL));
-            }
+            send(mc, SkillPacket.SLASH_SKILL);
         }
         while (ModKeys.GATE_SKILL.consumeClick()) {
-            if (canUse(mc)) {
-                ModNetwork.CHANNEL.sendToServer(new SkillPacket(SkillPacket.GATE_SKILL));
-            }
+            send(mc, SkillPacket.GATE_SKILL);
+        }
+        while (ModKeys.DOMAIN_SKILL.consumeClick()) {
+            send(mc, SkillPacket.DOMAIN_SKILL);
         }
     }
 
-    private static boolean canUse(Minecraft mc) {
-        return mc.player != null && mc.screen == null
-                && mc.player.getMainHandItem().getItem() instanceof HuyetHoaKiemItem;
+    private static void send(Minecraft mc, int skill) {
+        if (mc.player != null && mc.screen == null
+                && mc.player.getMainHandItem().getItem() instanceof HuyetHoaKiemItem) {
+            ModNetwork.CHANNEL.sendToServer(new SkillPacket(skill));
+        }
     }
 }

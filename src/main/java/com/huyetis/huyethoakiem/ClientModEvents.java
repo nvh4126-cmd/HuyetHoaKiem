@@ -1,6 +1,7 @@
 package com.huyetis.huyethoakiem;
 
 import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.client.event.RegisterGuiOverlaysEvent;
 import net.minecraftforge.client.event.RegisterKeyMappingsEvent;
 import net.minecraftforge.client.event.RegisterParticleProvidersEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -21,5 +22,11 @@ public class ClientModEvents {
     public static void registerKeys(RegisterKeyMappingsEvent event) {
         event.register(ModKeys.SKILL);
         event.register(ModKeys.GATE_SKILL);
+        event.register(ModKeys.DOMAIN_SKILL);
+    }
+
+    @SubscribeEvent
+    public static void registerOverlays(RegisterGuiOverlaysEvent event) {
+        event.registerAboveAll("skill_panel", SkillPanelOverlay.INSTANCE);
     }
 }

@@ -16,5 +16,9 @@ public class ModNetwork {
     public static void register() {
         CHANNEL.registerMessage(0, SkillPacket.class,
                 SkillPacket::encode, SkillPacket::decode, SkillPacket::handle);
+        CHANNEL.registerMessage(1, DomainPacket.class,
+                DomainPacket::encode, DomainPacket::decode, DomainPacket::handle);
+        CHANNEL.registerMessage(2, CooldownPacket.class,
+                CooldownPacket::encode, CooldownPacket::decode, CooldownPacket::handle);
     }
 }

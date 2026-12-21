@@ -7,10 +7,11 @@ import net.minecraftforge.network.NetworkEvent;
 
 import java.util.function.Supplier;
 
-/** Goi tin tu client len server: nguoi choi vua bam phim ky nang (X hoac Z). */
+/** Goi tin tu client len server: nguoi choi vua bam phim ky nang (X, Z hoac V). */
 public class SkillPacket {
-    public static final int SLASH_SKILL = 0; // phim X
-    public static final int GATE_SKILL = 1;  // phim Z
+    public static final int SLASH_SKILL = 0;  // phim X
+    public static final int GATE_SKILL = 1;   // phim Z
+    public static final int DOMAIN_SKILL = 2; // phim V
 
     private final int skill;
 
@@ -35,10 +36,10 @@ public class SkillPacket {
             }
             ItemStack held = player.getMainHandItem();
             if (held.getItem() instanceof HuyetHoaKiemItem sword) {
-                if (packet.skill == GATE_SKILL) {
-                    sword.castGateSkill(player);
-                } else {
-                    sword.castSkill(player);
+                switch (packet.skill) {
+                    case GATE_SKILL -> sword.castGateSkill(player);
+                    case DOMAIN_SKILL -> sword.castDomainSkill(player);
+                    default -> sword.castSkill(player);
                 }
             }
         });

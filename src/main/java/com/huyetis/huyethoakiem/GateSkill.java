@@ -88,7 +88,7 @@ public final class GateSkill {
         return player.position().add(look.x * 8.0D, 0.0D, look.z * 8.0D);
     }
 
-    private static boolean isEnemy(ServerPlayer owner, LivingEntity e) {
+    static boolean isEnemy(ServerPlayer owner, LivingEntity e) {
         if (e == owner || !e.isAlive() || e instanceof ArmorStand) {
             return false;
         }

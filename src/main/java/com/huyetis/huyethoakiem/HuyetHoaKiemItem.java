@@ -21,6 +21,7 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.common.ForgeMod;
+import net.minecraftforge.network.PacketDistributor;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
@@ -38,6 +39,14 @@ public class HuyetHoaKiemItem extends SwordItem {
     /** Hoi chieu ky nang Cong Bi Ngan (phim Z): 300 tick = 15 giay. */
     private static final int GATE_COOLDOWN_TICKS = 300;
     private static final String GATE_READY_TAG = "huyethoakiem_gate_ready";
+
+    /** Hoi chieu ky nang Banh Truong Lanh Dia (phim V): 4000 tick = 200 giay. */
+    private static final int DOMAIN_COOLDOWN_TICKS = 4000;
+    private static final String DOMAIN_READY_TAG = "huyethoakiem_domain_ready";
+
+    private static void syncCooldown(ServerPlayer player, int skill, int ticks) {
+        ModNetwork.CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), new CooldownPacket(skill, ticks));
+    }
 
     public HuyetHoaKiemItem(Tier tier, int attackDamageModifier, float attackSpeedModifier, Properties properties) {
         super(tier, attackDamageModifier, attackSpeedModifier, properties);
@@ -72,6 +81,7 @@ public class HuyetHoaKiemItem extends SwordItem {
         level.playSound(null, player.getX(), player.getY(), player.getZ(),
                 SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.PLAYERS, 1.4F, 0.6F);
         player.getCooldowns().addCooldown(this, SKILL_COOLDOWN_TICKS);
+        syncCooldown(player, ClientCooldowns.SLASH, SKILL_COOLDOWN_TICKS);
         player.swing(InteractionHand.MAIN_HAND, true);
     }
 
@@ -86,6 +96,22 @@ public class HuyetHoaKiemItem extends SwordItem {
         }
         GateSkill.cast(level, player);
         player.getPersistentData().putLong(GATE_READY_TAG, now + GATE_COOLDOWN_TICKS);
+        syncCooldown(player, ClientCooldowns.GATE, GATE_COOLDOWN_TICKS);
+        player.swing(InteractionHand.MAIN_HAND, true);
+    }
+
+    /** Ky nang Banh Truong Lanh Dia, kich hoat bang phim V (xem DomainSkill). */
+    public void castDomainSkill(ServerPlayer player) {
+        ServerLevel level = player.serverLevel();
+        long now = level.getGameTime();
+        if (now < player.getPersistentData().getLong(DOMAIN_READY_TAG)) {
+            player.displayClientMessage(Component.translatable("message.huyethoakiem.cooldown")
+                    .withStyle(ChatFormatting.RED), true);
+            return;
+        }
+        DomainSkill.cast(level, player);
+        player.getPersistentData().putLong(DOMAIN_READY_TAG, now + DOMAIN_COOLDOWN_TICKS);
+        syncCooldown(player, ClientCooldowns.DOMAIN, DOMAIN_COOLDOWN_TICKS);
         player.swing(InteractionHand.MAIN_HAND, true);
     }
 
@@ -126,6 +152,8 @@ public class HuyetHoaKiemItem extends SwordItem {
                 .withStyle(ChatFormatting.GOLD));
         tooltip.add(Component.translatable("item.huyethoakiem.huyet_hoa_kiem.skill2")
                 .withStyle(ChatFormatting.LIGHT_PURPLE));
+        tooltip.add(Component.translatable("item.huyethoakiem.huyet_hoa_kiem.skill3")
+                .withStyle(ChatFormatting.DARK_PURPLE));
         super.appendHoverText(stack, level, tooltip, flag);
     }
 }
