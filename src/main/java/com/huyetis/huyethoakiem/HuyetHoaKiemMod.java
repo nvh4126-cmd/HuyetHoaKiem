@@ -16,6 +16,7 @@ public class HuyetHoaKiemMod {
         ModItems.ITEMS.register(modBus);
         ModCreativeTabs.TABS.register(modBus);
         ModParticles.PARTICLES.register(modBus);
+        ModEntities.ENTITIES.register(modBus);
         modBus.addListener(this::commonSetup);
         modBus.addListener(this::addToVanillaTabs);
     }

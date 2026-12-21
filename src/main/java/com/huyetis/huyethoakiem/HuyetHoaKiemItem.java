@@ -44,6 +44,8 @@ public class HuyetHoaKiemItem extends SwordItem {
     private static final int DOMAIN_COOLDOWN_TICKS = 4000;
     private static final String DOMAIN_READY_TAG = "huyethoakiem_domain_ready";
 
+    private static final String SKILL_SWING_TAG = "huyethoakiem_skill_swing";
+
     private static void syncCooldown(ServerPlayer player, int skill, int ticks) {
         ModNetwork.CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), new CooldownPacket(skill, ticks));
     }
@@ -82,6 +84,8 @@ public class HuyetHoaKiemItem extends SwordItem {
                 SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.PLAYERS, 1.4F, 0.6F);
         player.getCooldowns().addCooldown(this, SKILL_COOLDOWN_TICKS);
         syncCooldown(player, ClientCooldowns.SLASH, SKILL_COOLDOWN_TICKS);
+        // Danh dau de lan vung kiem nay khong tao vet chem tam gan (chi co 3 vet chem bay ra)
+        player.getPersistentData().putLong(SKILL_SWING_TAG, level.getGameTime());
         player.swing(InteractionHand.MAIN_HAND, true);
     }
 
@@ -118,7 +122,8 @@ public class HuyetHoaKiemItem extends SwordItem {
     /** Moi lan vung kiem: mot vet chem do xuat hien truoc mat nguoi choi. */
     @Override
     public boolean onEntitySwing(ItemStack stack, LivingEntity entity) {
-        if (entity.level() instanceof ServerLevel server) {
+        if (entity.level() instanceof ServerLevel server
+                && entity.getPersistentData().getLong(SKILL_SWING_TAG) != server.getGameTime()) {
             Vec3 pos = entity.getEyePosition()
                     .add(entity.getLookAngle().scale(2.4D))
                     .add(0.0D, -0.25D, 0.0D);
