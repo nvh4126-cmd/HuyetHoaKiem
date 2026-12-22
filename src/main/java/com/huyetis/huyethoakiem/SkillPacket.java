@@ -12,6 +12,8 @@ public class SkillPacket {
     public static final int SLASH_SKILL = 0;  // phim X
     public static final int GATE_SKILL = 1;   // phim Z
     public static final int DOMAIN_SKILL = 2; // phim V
+    public static final int SLASH_START = 3;   // bat dau giu phim X (gong)
+    public static final int SLASH_RELEASE = 4; // tha phim X (ban)
 
     private final int skill;
 
@@ -39,7 +41,9 @@ public class SkillPacket {
                 switch (packet.skill) {
                     case GATE_SKILL -> sword.castGateSkill(player);
                     case DOMAIN_SKILL -> sword.castDomainSkill(player);
-                    default -> sword.castSkill(player);
+                    case SLASH_START -> sword.startSlashCharge(player);
+                    case SLASH_RELEASE -> sword.releaseSlashCharge(player);
+                    default -> sword.castSkill(player, 0.0D);
                 }
             }
         });

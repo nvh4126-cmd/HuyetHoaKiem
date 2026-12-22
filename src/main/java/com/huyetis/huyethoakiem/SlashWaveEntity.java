@@ -4,6 +4,9 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -35,9 +38,30 @@ public class SlashWaveEntity extends Entity {
     public static final int MAX_RANGE = 40;    // block
     public static final float LIFE_TICKS = (float) (MAX_RANGE / SPEED);
 
+    /** He so kich thuoc / sat thuong toi da khi gong day 20 giay. */
+    public static final float MAX_SCALE = 3.0F;
+    public static final float MAX_DAMAGE_MULTIPLIER = 5.0F;
+
+    private static final EntityDataAccessor<Float> WAVE_SCALE =
+            SynchedEntityData.defineId(SlashWaveEntity.class, EntityDataSerializers.FLOAT);
+
     private UUID ownerId;
     private final Set<Integer> hit = new HashSet<>();
     private double traveled;
+    private float damage = DAMAGE;
+
+    /** Kich thuoc vet chem (1 = binh thuong, toi da MAX_SCALE). */
+    public void setWaveScale(float scale) {
+        this.entityData.set(WAVE_SCALE, scale);
+    }
+
+    public float getWaveScale() {
+        return this.entityData.get(WAVE_SCALE);
+    }
+
+    public void setDamage(float damage) {
+        this.damage = damage;
+    }
 
     public SlashWaveEntity(EntityType<? extends SlashWaveEntity> type, Level level) {
         super(type, level);
@@ -71,7 +95,7 @@ public class SlashWaveEntity extends Entity {
             blocked = true;
         }
 
-        AABB box = new AABB(start, next).inflate(1.8D);
+        AABB box = new AABB(start, next).inflate(1.8D * this.getWaveScale());
         for (LivingEntity target : level.getEntitiesOfClass(LivingEntity.class, box)) {
             if (target == player || !target.isAlive() || this.hit.contains(target.getId())) {
                 continue;
@@ -84,7 +108,7 @@ public class SlashWaveEntity extends Entity {
             }
             this.hit.add(target.getId());
             target.invulnerableTime = 0; // de ca 3 vet chem deu gay du sat thuong
-            target.hurt(level.damageSources().playerAttack(player), DAMAGE);
+            target.hurt(level.damageSources().playerAttack(player), this.damage);
             double x = target.getX();
             double y = target.getY(0.5D);
             double z = target.getZ();
@@ -103,6 +127,12 @@ public class SlashWaveEntity extends Entity {
 
     @Override
     protected void defineSynchedData() {
+        this.entityData.define(WAVE_SCALE, 1.0F);
+    }
+
+    @Override
+    public AABB getBoundingBoxForCulling() {
+        return this.getBoundingBox().inflate(3.0D * this.getWaveScale());
     }
 
     @Override

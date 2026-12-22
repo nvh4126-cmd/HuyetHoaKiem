@@ -3,7 +3,7 @@
   "item.huyethoakiem.huyet_hoa_kiem.lore1": "Bỉ ngạn hoa nở trên lưỡi kiếm",
   "item.huyethoakiem.huyet_hoa_kiem.lore2": "Thanh kiếm huyền thoại nhuốm máu",
   "itemGroup.huyethoakiem": "Huyết Hoa Kiếm",
-  "item.huyethoakiem.huyet_hoa_kiem.skill": "Nhấn X: Tam Trảm Khí - 3 vệt chém, mỗi vệt 500 sát thương, xa 40 block",
+  "item.huyethoakiem.huyet_hoa_kiem.skill": "Giữ X để gồng (tối đa 20 giây) rồi thả: Tam Trảm Khí - 3 vệt chém, mỗi vệt 500 đến 2500 sát thương, xa 40 block",
   "message.huyethoakiem.cooldown": "Kỹ năng đang hồi chiêu!",
   "key.huyethoakiem.skill": "Tam Trảm Khí",
   "key.categories.huyethoakiem": "Huyết Hoa Kiếm",
@@ -18,5 +18,8 @@
   "entity.huyethoakiem.slash_wave": "Vệt Chém Khí",
   "item.huyethoakiem.cherry_roots": "Rễ Anh Đào",
   "entity.huyethoakiem.gate": "Cổng Bỉ Ngạn",
-  "entity.huyethoakiem.roots": "Rễ Anh Đào"
+  "entity.huyethoakiem.roots": "Rễ Anh Đào",
+  "commands.huyethoakiem.reset": "Đã reset hồi chiêu kỹ năng cho %s người chơi",
+  "message.huyethoakiem.charge": "Đang gồng: %s / 20 giây  (sát thương x%s)",
+  "message.huyethoakiem.charge_full": "GỒNG ĐẦY! %s giây  (sát thương x%s) - thả phím X!"
 }

@@ -72,21 +72,50 @@ public class HuyetHoaKiemItem extends SwordItem {
      * Ky nang Tam Tram Khi, kich hoat bang phim X (xem SkillPacket).
      * 3 vet chem khi, moi vet 500 sat thuong, bay xa 40 block.
      */
-    public void castSkill(ServerPlayer player) {
+    public void castSkill(ServerPlayer player, double charge) {
         if (player.getCooldowns().isOnCooldown(this)) {
             player.displayClientMessage(Component.translatable("message.huyethoakiem.cooldown")
                     .withStyle(ChatFormatting.RED), true);
             return;
         }
         ServerLevel level = player.serverLevel();
-        SlashSkill.cast(level, player);
+        SlashSkill.cast(level, player, charge);
         level.playSound(null, player.getX(), player.getY(), player.getZ(),
-                SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.PLAYERS, 1.4F, 0.6F);
+                SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.PLAYERS, 1.4F + (float) charge, 0.6F - 0.25F * (float) charge);
         player.getCooldowns().addCooldown(this, SKILL_COOLDOWN_TICKS);
         syncCooldown(player, ClientCooldowns.SLASH, SKILL_COOLDOWN_TICKS);
         // Danh dau de lan vung kiem nay khong tao vet chem tam gan (chi co 3 vet chem bay ra)
         player.getPersistentData().putLong(SKILL_SWING_TAG, level.getGameTime());
         player.swing(InteractionHand.MAIN_HAND, true);
+    }
+
+    /** Bat dau gong Tam Tram Khi (nguoi choi vua nhan giu phim X). */
+    public void startSlashCharge(ServerPlayer player) {
+        if (player.getCooldowns().isOnCooldown(this)) {
+            player.displayClientMessage(Component.translatable("message.huyethoakiem.cooldown")
+                    .withStyle(ChatFormatting.RED), true);
+            return;
+        }
+        SlashSkill.beginCharge(player);
+    }
+
+    /** Tha phim X: ban 3 vet chem, kich thuoc va sat thuong theo thoi gian da gong. */
+    public void releaseSlashCharge(ServerPlayer player) {
+        double charge = SlashSkill.endCharge(player);
+        if (charge < 0.0D) {
+            return; // khong o trang thai gong (vd. dang hoi chieu)
+        }
+        castSkill(player, charge);
+    }
+
+    /** Xoa het hoi chieu 3 ky nang (X, Z, V) va cap nhat bang ky nang tren client. */
+    public static void resetCooldowns(ServerPlayer player) {
+        player.getPersistentData().remove(GATE_READY_TAG);
+        player.getPersistentData().remove(DOMAIN_READY_TAG);
+        player.getCooldowns().removeCooldown(ModItems.HUYET_HOA_KIEM.get());
+        syncCooldown(player, ClientCooldowns.SLASH, 0);
+        syncCooldown(player, ClientCooldowns.GATE, 0);
+        syncCooldown(player, ClientCooldowns.DOMAIN, 0);
     }
 
     /** Ky nang Cong Bi Ngan, kich hoat bang phim Z (xem GateSkill). */

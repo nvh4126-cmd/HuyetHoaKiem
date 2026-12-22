@@ -3,7 +3,7 @@
   "item.huyethoakiem.huyet_hoa_kiem.lore1": "Spider lilies bloom along its edge",
   "item.huyethoakiem.huyet_hoa_kiem.lore2": "A legendary blade soaked in blood",
   "itemGroup.huyethoakiem": "Blood Blossom Blade",
-  "item.huyethoakiem.huyet_hoa_kiem.skill": "Press X: Triple Qi Slash - 3 waves, 500 damage each, 40 blocks range",
+  "item.huyethoakiem.huyet_hoa_kiem.skill": "Hold X to charge (up to 20 seconds), release: Triple Qi Slash - 3 waves, 500 to 2500 damage each, 40 blocks range",
   "message.huyethoakiem.cooldown": "Skill is on cooldown!",
   "key.huyethoakiem.skill": "Triple Qi Slash",
   "key.categories.huyethoakiem": "Blood Blossom Blade",
@@ -18,5 +18,8 @@
   "entity.huyethoakiem.slash_wave": "Qi Slash Wave",
   "item.huyethoakiem.cherry_roots": "Cherry Roots",
   "entity.huyethoakiem.gate": "Spider Lily Gate",
-  "entity.huyethoakiem.roots": "Cherry Roots"
+  "entity.huyethoakiem.roots": "Cherry Roots",
+  "commands.huyethoakiem.reset": "Reset skill cooldowns for %s player(s)",
+  "message.huyethoakiem.charge": "Charging: %s / 20 s  (damage x%s)",
+  "message.huyethoakiem.charge_full": "FULLY CHARGED! %s s  (damage x%s) - release X!"
 }

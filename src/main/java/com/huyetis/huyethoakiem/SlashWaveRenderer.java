@@ -83,24 +83,25 @@ public class SlashWaveRenderer extends EntityRenderer<SlashWaveEntity> {
         Matrix4f mat = last.pose();
         Matrix3f nrm = last.normal();
 
+        float scale = entity.getWaveScale();
         for (int k = 0; k < TRAIL; k++) {
             float back = -k * TRAIL_STEP;
             float alpha = (1.0F - (float) k / TRAIL) * fade;
             if (alpha <= 0.01F) {
                 continue;
             }
-            quad(vc, mat, nrm, d.x * back, d.y * back, d.z * back, r, u, (int) (255.0F * alpha));
+            quad(vc, mat, nrm, d.x * back * scale, d.y * back * scale, d.z * back * scale, r, u, (int) (255.0F * alpha), scale);
         }
     }
 
     private static void quad(VertexConsumer vc, Matrix4f m, Matrix3f n,
-                             float cx, float cy, float cz, Vector3f r, Vector3f u, int a) {
-        float rx = r.x * HALF_LENGTH;
-        float ry = r.y * HALF_LENGTH;
-        float rz = r.z * HALF_LENGTH;
-        float ux = u.x * HALF_HEIGHT;
-        float uy = u.y * HALF_HEIGHT;
-        float uz = u.z * HALF_HEIGHT;
+                             float cx, float cy, float cz, Vector3f r, Vector3f u, int a, float scale) {
+        float rx = r.x * HALF_LENGTH * scale;
+        float ry = r.y * HALF_LENGTH * scale;
+        float rz = r.z * HALF_LENGTH * scale;
+        float ux = u.x * HALF_HEIGHT * scale;
+        float uy = u.y * HALF_HEIGHT * scale;
+        float uz = u.z * HALF_HEIGHT * scale;
         vertex(vc, m, n, cx - rx - ux, cy - ry - uy, cz - rz - uz, 0.0F, 1.0F, a);
         vertex(vc, m, n, cx - rx + ux, cy - ry + uy, cz - rz + uz, 0.0F, 0.0F, a);
         vertex(vc, m, n, cx + rx + ux, cy + ry + uy, cz + rz + uz, 1.0F, 0.0F, a);
