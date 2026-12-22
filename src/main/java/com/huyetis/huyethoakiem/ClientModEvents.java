@@ -22,6 +22,8 @@ public class ClientModEvents {
     @SubscribeEvent
     public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(ModEntities.SLASH_WAVE.get(), SlashWaveRenderer::new);
+        event.registerEntityRenderer(ModEntities.GATE.get(), GateRenderer::new);
+        event.registerEntityRenderer(ModEntities.ROOTS.get(), RootsRenderer::new);
     }
 
     @SubscribeEvent

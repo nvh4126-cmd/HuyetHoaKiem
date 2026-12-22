@@ -41,7 +41,6 @@ public final class GateSkill {
     private static final int PULSE_INTERVAL = 10; // 10 tick = 0,5 giay moi nhip
     private static final int LAST_PULSE_TICK = 60;
     private static final double FIND_RANGE = 30.0D;
-    private static final int LILY_COUNT = 10;
 
     private static final List<Gate> GATES = new ArrayList<>();
 
@@ -132,21 +131,15 @@ public final class GateSkill {
             this.center = center;
         }
 
-        /** Vong phep thuc, re o giua, hoa bi ngan xung quanh. */
+        /** Vong phep thuc (hat), bo re o giua va vong hoa bi ngan (vat the hien thi). */
         private void spawnOpening(ServerPlayer caster) {
             double yaw = Math.toRadians(caster.getYRot());
             level.sendParticles(ModParticles.GATE.get(), center.x, center.y + 0.03D, center.z,
                     0, RADIUS, yaw, 0.0D, 1.0D);
-            level.sendParticles(ModParticles.ROOT.get(), center.x, center.y, center.z,
-                    0, 4.2D, DURATION, 0.0D, 1.0D);
-            for (int i = 0; i < LILY_COUNT; i++) {
-                double ang = (Math.PI * 2.0D) * i / LILY_COUNT + (level.random.nextDouble() - 0.5D) * 0.3D;
-                double r = RADIUS * (0.88D + level.random.nextDouble() * 0.12D);
-                double size = 0.9D + level.random.nextDouble() * 0.5D;
-                level.sendParticles(ModParticles.LILY.get(),
-                        center.x + Math.cos(ang) * r, center.y, center.z + Math.sin(ang) * r,
-                        0, size, DURATION, 0.0D, 1.0D);
-            }
+            GateEntity visual = new GateEntity(ModEntities.GATE.get(), level);
+            visual.setPos(center.x, center.y, center.z);
+            visual.setup(DURATION, (float) RADIUS);
+            level.addFreshEntity(visual);
         }
 
         /** @return true neu cong con ton tai. */
@@ -173,8 +166,10 @@ public final class GateSkill {
                         continue;
                     }
                     if (held.add(target.getId())) {
-                        level.sendParticles(ModParticles.ROOT.get(), target.getX(), target.getY(), target.getZ(),
-                                0, 2.8D, DURATION - age, 0.0D, 1.0D);
+                        RootsEntity roots = new RootsEntity(ModEntities.ROOTS.get(), level);
+                        roots.setPos(target.getX(), target.getY(), target.getZ());
+                        roots.setup(DURATION - age, Math.max(2.6F, target.getBbHeight() + 1.4F));
+                        level.addFreshEntity(roots);
                     }
                     // Re troi chat: khong cho di chuyen, chi cho roi xuong
                     Vec3 motion = target.getDeltaMovement();

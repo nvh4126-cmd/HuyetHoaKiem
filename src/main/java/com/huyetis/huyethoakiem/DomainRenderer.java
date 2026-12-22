@@ -104,8 +104,6 @@ public final class DomainRenderer {
         drawFloor(m, ox, oy, oz, (float) d.radius * 0.99F, scale);
         // 3) Hoa bi ngan (trong va ngoai qua cau)
         drawLilies(m, ox, oy, oz, d, age, fade);
-        // 4) Cay anh dao khong lo
-        drawTree(m, ox, oy, oz, age, fade);
         // 5) Day do troi ke dich
         if (scale > 0.9F) {
             drawStrings(m, cam, d, mc, partial);
@@ -125,8 +123,8 @@ public final class DomainRenderer {
         RenderSystem.setShaderTexture(0, GALAXY);
         BufferBuilder b = Tesselator.getInstance().getBuilder();
         b.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX_COLOR);
-        final int lat = 20;
-        final int lon = 40;
+        final int lat = 24;
+        final int lon = 48;
         float uOff = age * 0.0015F;
         for (int i = 0; i < lat; i++) {
             float phi0 = (float) (Math.PI * ((double) i / lat - 0.5D));

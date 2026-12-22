@@ -9,11 +9,14 @@
   "key.categories.huyethoakiem": "Huyết Hoa Kiếm",
   "item.huyethoakiem.huyet_hoa_kiem.skill2": "Nhấn Z: Cổng Bỉ Ngạn - rễ anh đào trói và siết kẻ địch, 6 nhịp x 100 sát thương",
   "key.huyethoakiem.gate": "Cổng Bỉ Ngạn",
-  "item.huyethoakiem.huyet_hoa_kiem.skill3": "Nhấn V: Bành Trướng Lãnh Địa - bán kính 15 block, hồi chiêu 200 giây",
+  "item.huyethoakiem.huyet_hoa_kiem.skill3": "Nhấn V: Bành Trướng Lãnh Địa - đường kính 40 block, hồi chiêu 200 giây",
   "key.huyethoakiem.domain": "Bành Trướng Lãnh Địa",
   "skill.huyethoakiem.slash": "Tam Trảm Khí",
   "skill.huyethoakiem.gate": "Cổng Bỉ Ngạn",
   "skill.huyethoakiem.domain": "Bành Trướng Lãnh Địa",
   "gui.huyethoakiem.ready": "Sẵn sàng",
-  "entity.huyethoakiem.slash_wave": "Vệt Chém Khí"
+  "entity.huyethoakiem.slash_wave": "Vệt Chém Khí",
+  "item.huyethoakiem.cherry_roots": "Rễ Anh Đào",
+  "entity.huyethoakiem.gate": "Cổng Bỉ Ngạn",
+  "entity.huyethoakiem.roots": "Rễ Anh Đào"
 }

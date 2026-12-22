@@ -53,8 +53,8 @@ public final class ClientDomains {
             this.duration = duration;
 
             Random rnd = new Random(Double.doubleToLongBits(x * 31.0D + z * 17.0D + y));
-            int inside = 200;
-            int outside = 130;
+            int inside = 420;
+            int outside = 180;
             int total = inside + outside;
             this.insideCount = inside;
             this.lilyX = new float[total];

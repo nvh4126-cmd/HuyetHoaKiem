@@ -19,4 +19,24 @@ public class ModEntities {
                     .noSave()
                     .noSummon()
                     .build("slash_wave"));
+
+    public static final RegistryObject<EntityType<GateEntity>> GATE = ENTITIES.register("gate",
+            () -> EntityType.Builder.<GateEntity>of(GateEntity::new, MobCategory.MISC)
+                    .sized(1.0F, 1.0F)
+                    .clientTrackingRange(10)
+                    .updateInterval(20)
+                    .fireImmune()
+                    .noSave()
+                    .noSummon()
+                    .build("gate"));
+
+    public static final RegistryObject<EntityType<RootsEntity>> ROOTS = ENTITIES.register("roots",
+            () -> EntityType.Builder.<RootsEntity>of(RootsEntity::new, MobCategory.MISC)
+                    .sized(1.0F, 1.0F)
+                    .clientTrackingRange(10)
+                    .updateInterval(20)
+                    .fireImmune()
+                    .noSave()
+                    .noSummon()
+                    .build("roots"));
 }

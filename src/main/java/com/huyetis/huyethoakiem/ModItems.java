@@ -15,4 +15,8 @@ public class ModItems {
     public static final RegistryObject<Item> HUYET_HOA_KIEM = ITEMS.register("huyet_hoa_kiem",
             () -> new HuyetHoaKiemItem(HuyetTier.INSTANCE, 199, -2.0F,
                     new Item.Properties().rarity(Rarity.EPIC).fireResistant()));
+
+    /** Item an, chi dung de ve mo hinh re cay anh dao (khong nam trong tab sang tao). */
+    public static final RegistryObject<Item> CHERRY_ROOTS = ITEMS.register("cherry_roots",
+            () -> new Item(new Item.Properties()));
 }

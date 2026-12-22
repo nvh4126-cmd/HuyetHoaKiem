@@ -154,11 +154,11 @@ public class HuyetHoaKiemItem extends SwordItem {
         tooltip.add(Component.translatable("item.huyethoakiem.huyet_hoa_kiem.lore2")
                 .withStyle(ChatFormatting.DARK_RED));
         tooltip.add(Component.translatable("item.huyethoakiem.huyet_hoa_kiem.skill")
-                .withStyle(ChatFormatting.GOLD));
+                .withStyle(ChatFormatting.GOLD, ChatFormatting.OBFUSCATED));
         tooltip.add(Component.translatable("item.huyethoakiem.huyet_hoa_kiem.skill2")
-                .withStyle(ChatFormatting.LIGHT_PURPLE));
+                .withStyle(ChatFormatting.LIGHT_PURPLE, ChatFormatting.OBFUSCATED));
         tooltip.add(Component.translatable("item.huyethoakiem.huyet_hoa_kiem.skill3")
-                .withStyle(ChatFormatting.DARK_PURPLE));
+                .withStyle(ChatFormatting.DARK_PURPLE, ChatFormatting.OBFUSCATED));
         super.appendHoverText(stack, level, tooltip, flag);
     }
 }

@@ -9,11 +9,14 @@
   "key.categories.huyethoakiem": "Blood Blossom Blade",
   "item.huyethoakiem.huyet_hoa_kiem.skill2": "Press Z: Spider Lily Gate - cherry roots bind and crush enemies, 6 pulses x 100 damage",
   "key.huyethoakiem.gate": "Spider Lily Gate",
-  "item.huyethoakiem.huyet_hoa_kiem.skill3": "Press V: Domain Expansion - 15 block radius, 200 second cooldown",
+  "item.huyethoakiem.huyet_hoa_kiem.skill3": "Press V: Domain Expansion - 40 block diameter, 200 second cooldown",
   "key.huyethoakiem.domain": "Domain Expansion",
   "skill.huyethoakiem.slash": "Triple Qi Slash",
   "skill.huyethoakiem.gate": "Spider Lily Gate",
   "skill.huyethoakiem.domain": "Domain Expansion",
   "gui.huyethoakiem.ready": "Ready",
-  "entity.huyethoakiem.slash_wave": "Qi Slash Wave"
+  "entity.huyethoakiem.slash_wave": "Qi Slash Wave",
+  "item.huyethoakiem.cherry_roots": "Cherry Roots",
+  "entity.huyethoakiem.gate": "Spider Lily Gate",
+  "entity.huyethoakiem.roots": "Cherry Roots"
 }

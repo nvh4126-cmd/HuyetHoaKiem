@@ -18,7 +18,7 @@ import java.util.Iterator;
 import java.util.List;
 
 /**
- * Ky nang "Banh Truong Lanh Dia" (phim V): mo mot lanh dia hinh cau ban kinh 15 block.
+ * Ky nang "Banh Truong Lanh Dia" (phim V): mo mot lanh dia hinh cau ban kinh 20 block (duong kinh 40 block).
  * Ke dich ben trong bi soi day do troi chat va chiu sat thuong lien tuc.
  * Phan hinh anh (cay anh dao, thien ha, hoa bi ngan, day do) duoc ve o phia client.
  */
@@ -27,7 +27,7 @@ public final class DomainSkill {
     /** Thoi gian lanh dia ton tai (tick). 400 tick = 20 giay. */
     public static final int DURATION = 400;
     /** Ban kinh lanh dia (block). */
-    public static final double RADIUS = 15.0D;
+    public static final double RADIUS = 20.0D;
     /** Sat thuong moi nhip. */
     public static final float PULSE_DAMAGE = 100.0F;
     /** 20 tick = 1 giay moi nhip. */
